@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef, ReactNode, KeyboardEvent } from 'react';
-import { TabId, ThemeMode } from '../types';
-import { personalInfo, projects, publications } from '../data/portfolioData';
-import { videoProjectsData } from '../data/videoProjectsData';
+import { useState, useEffect, useRef, ReactNode, KeyboardEvent } from "react";
+import { TabId, ThemeMode } from "../types";
+import { personalInfo, projects, publications } from "../data/portfolioData";
 import {
   Search,
   ArrowRight,
@@ -11,14 +10,13 @@ import {
   BookOpen,
   Cpu,
   FileText,
-  Video,
   Linkedin,
   Github,
   Sun,
   Moon,
   Check,
   Copy,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -32,7 +30,7 @@ interface CommandItem {
   id: string;
   title: string;
   subtitle?: string;
-  category: 'Navigate' | 'Projects' | 'Videos (Private UI/UX)' | 'Research' | 'Connect' | 'Appearance';
+  category: "Navigate" | "Projects" | "Research" | "Connect" | "Appearance";
   icon: ReactNode;
   action: () => void;
   badge?: string;
@@ -45,7 +43,7 @@ export function CommandPalette({
   onSetTheme,
   onSelectProject,
 }: CommandPaletteProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,7 +53,7 @@ export function CommandPalette({
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
       setSelectedIndex(0);
-      setQuery('');
+      setQuery("");
     }
   }, [isOpen]);
 
@@ -71,108 +69,82 @@ export function CommandPalette({
   const allItems: CommandItem[] = [
     // Navigate
     {
-      id: 'nav-about',
-      title: 'About / Home',
-      subtitle: 'Overview, background, and personal intro',
-      category: 'Navigate',
+      id: "nav-about",
+      title: "About / Home",
+      subtitle: "Overview, background, and personal intro",
+      category: "Navigate",
       icon: <User className="w-4 h-4 text-blue-500" />,
       action: () => {
-        onSelectTab('about');
+        onSelectTab("about");
         onClose();
       },
     },
     {
-      id: 'nav-experience',
-      title: 'Experience Timeline',
-      subtitle: 'Tonb, Ariomex, KeyKavoos Zaman',
-      category: 'Navigate',
+      id: "nav-experience",
+      title: "Experience Timeline",
+      subtitle: "Tonb, Ariomex, KeyKavoos Zaman",
+      category: "Navigate",
       icon: <Briefcase className="w-4 h-4 text-emerald-500" />,
       action: () => {
-        onSelectTab('experience');
+        onSelectTab("experience");
         onClose();
       },
     },
     {
-      id: 'nav-projects',
-      title: 'Featured Projects',
-      subtitle: 'Production web apps & backend architectures',
-      category: 'Navigate',
+      id: "nav-projects",
+      title: "Featured Projects",
+      subtitle: "Production web apps & backend architectures",
+      category: "Navigate",
       icon: <Layers className="w-4 h-4 text-purple-500" />,
       action: () => {
-        onSelectTab('projects');
+        onSelectTab("projects");
         onClose();
       },
     },
     {
-      id: 'nav-videos',
-      title: 'Confidential Videos & UI/UX Demos',
-      subtitle: 'Proprietary enterprise dashboards & recorded flows (Coming Soon)',
-      category: 'Navigate',
-      icon: <Video className="w-4 h-4 text-blue-500" />,
-      action: () => {
-        onSelectTab('videos');
-        onClose();
-      },
-      badge: 'Coming Soon',
-    },
-    {
-      id: 'nav-research',
-      title: 'Research & Publications',
-      subtitle: '6 conference papers in applied AI & optimization',
-      category: 'Navigate',
+      id: "nav-research",
+      title: "Research & Publications",
+      subtitle: "6 conference papers in applied AI & optimization",
+      category: "Navigate",
       icon: <BookOpen className="w-4 h-4 text-amber-500" />,
       action: () => {
-        onSelectTab('research');
+        onSelectTab("research");
         onClose();
       },
-      badge: '6 Papers',
+      badge: "6 Papers",
     },
     {
-      id: 'nav-stack',
-      title: 'Technical Stack',
-      subtitle: 'Frontend, backend, databases, tools',
-      category: 'Navigate',
+      id: "nav-stack",
+      title: "Technical Stack",
+      subtitle: "Frontend, backend, databases, tools",
+      category: "Navigate",
       icon: <Cpu className="w-4 h-4 text-cyan-500" />,
       action: () => {
-        onSelectTab('stack');
+        onSelectTab("stack");
         onClose();
       },
     },
     {
-      id: 'nav-cv',
-      title: 'Curriculum Vitae (CV)',
-      subtitle: 'Academic résumé, education & career milestones',
-      category: 'Navigate',
+      id: "nav-cv",
+      title: "Curriculum Vitae (CV)",
+      subtitle: "Academic résumé, education & career milestones",
+      category: "Navigate",
       icon: <FileText className="w-4 h-4 text-rose-500" />,
       action: () => {
-        onSelectTab('cv');
+        onSelectTab("cv");
         onClose();
       },
     },
-
-    // Video Private UI/UX Demos
-    ...videoProjectsData.map((v) => ({
-      id: `vid-${v.id}`,
-      title: v.title,
-      subtitle: `${v.company} · ${v.category} · ${v.duration}`,
-      category: 'Videos (Private UI/UX)' as const,
-      icon: <Video className="w-4 h-4 text-blue-500" />,
-      action: () => {
-        onSelectTab('videos');
-        onClose();
-      },
-      badge: v.category,
-    })),
 
     // Selected Projects
     ...projects.map((proj) => ({
       id: `proj-${proj.id}`,
       title: proj.title,
       subtitle: `${proj.category} · ${proj.tagline}`,
-      category: 'Projects' as const,
+      category: "Projects" as const,
       icon: <Layers className="w-4 h-4 text-neutral-500" />,
       action: () => {
-        onSelectTab('projects');
+        onSelectTab("projects");
         if (onSelectProject) onSelectProject(proj.id);
         onClose();
       },
@@ -184,10 +156,10 @@ export function CommandPalette({
       id: `pub-${pub.id}`,
       title: pub.title,
       subtitle: `CIVILICA: ${pub.civilicaId} · ${pub.category} (${pub.pages}p)`,
-      category: 'Research' as const,
+      category: "Research" as const,
       icon: <BookOpen className="w-4 h-4 text-neutral-500" />,
       action: () => {
-        onSelectTab('research');
+        onSelectTab("research");
         onClose();
       },
       badge: pub.category,
@@ -195,80 +167,91 @@ export function CommandPalette({
 
     // Connect
     {
-      id: 'connect-email',
-      title: 'Copy Email Address',
+      id: "connect-email",
+      title: "Copy Email Address",
       subtitle: personalInfo.email,
-      category: 'Connect',
-      icon: copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4 text-blue-500" />,
+      category: "Connect",
+      icon: copied ? (
+        <Check className="w-4 h-4 text-emerald-500" />
+      ) : (
+        <Copy className="w-4 h-4 text-blue-500" />
+      ),
       action: copyEmail,
-      badge: copied ? 'Copied!' : 'Copy',
+      badge: copied ? "Copied!" : "Copy",
     },
     {
-      id: 'connect-linkedin',
-      title: 'Open LinkedIn Profile',
-      subtitle: 'linkedin.com/in/amingoodarzi',
-      category: 'Connect',
+      id: "connect-linkedin",
+      title: "Open LinkedIn Profile",
+      subtitle: "linkedin.com/in/amingoodarzi",
+      category: "Connect",
       icon: <Linkedin className="w-4 h-4 text-blue-600" />,
       action: () => {
-        window.open(personalInfo.linkedin, '_blank', 'noopener,noreferrer');
+        window.open(personalInfo.linkedin, "_blank", "noopener,noreferrer");
         onClose();
       },
     },
     {
-      id: 'connect-github',
-      title: 'Open GitHub Profile',
-      subtitle: 'github.com/Amin-Gz',
-      category: 'Connect',
-      icon: <Github className="w-4 h-4 text-neutral-800 dark:text-neutral-200" />,
+      id: "connect-github",
+      title: "Open GitHub Profile",
+      subtitle: "github.com/Amin-Gz",
+      category: "Connect",
+      icon: (
+        <Github className="w-4 h-4 text-neutral-800 dark:text-neutral-200" />
+      ),
       action: () => {
-        window.open(personalInfo.github, '_blank', 'noopener,noreferrer');
+        window.open(personalInfo.github, "_blank", "noopener,noreferrer");
         onClose();
       },
     },
 
     // Appearance
     {
-      id: 'theme-light',
-      title: 'Set Theme: Light Mode',
-      subtitle: 'Apple-inspired bright neutral canvas (#F5F5F7)',
-      category: 'Appearance',
+      id: "theme-light",
+      title: "Set Theme: Light Mode",
+      subtitle: "Apple-inspired bright neutral canvas (#F5F5F7)",
+      category: "Appearance",
       icon: <Sun className="w-4 h-4 text-amber-500" />,
       action: () => {
-        onSetTheme('light');
+        onSetTheme("light");
         onClose();
       },
     },
     {
-      id: 'theme-dark',
-      title: 'Set Theme: Dark Mode',
-      subtitle: 'Apple-inspired deep dark system (#000000)',
-      category: 'Appearance',
+      id: "theme-dark",
+      title: "Set Theme: Dark Mode",
+      subtitle: "Apple-inspired deep dark system (#000000)",
+      category: "Appearance",
       icon: <Moon className="w-4 h-4 text-blue-400" />,
       action: () => {
-        onSetTheme('dark');
+        onSetTheme("dark");
         onClose();
       },
     },
   ];
 
   const filteredItems = allItems.filter((item) => {
-    const searchTarget = `${item.title} ${item.subtitle || ''} ${item.category}`.toLowerCase();
+    const searchTarget =
+      `${item.title} ${item.subtitle || ""} ${item.category}`.toLowerCase();
     return searchTarget.includes(query.toLowerCase());
   });
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'ArrowDown') {
+    if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev < filteredItems.length - 1 ? prev + 1 : 0));
-    } else if (e.key === 'ArrowUp') {
+      setSelectedIndex((prev) =>
+        prev < filteredItems.length - 1 ? prev + 1 : 0,
+      );
+    } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev > 0 ? prev - 1 : filteredItems.length - 1));
-    } else if (e.key === 'Enter') {
+      setSelectedIndex((prev) =>
+        prev > 0 ? prev - 1 : filteredItems.length - 1,
+      );
+    } else if (e.key === "Enter") {
       e.preventDefault();
       if (filteredItems[selectedIndex]) {
         filteredItems[selectedIndex].action();
       }
-    } else if (e.key === 'Escape') {
+    } else if (e.key === "Escape") {
       e.preventDefault();
       onClose();
     }
@@ -300,12 +283,12 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Type a command, video demo, project, paper, or search..."
+            placeholder="Type a command, project, paper, or search..."
             className="flex-1 bg-transparent text-sm text-[#1D1D1F] dark:text-[#F5F5F7] placeholder-[#86868B] focus:outline-none"
           />
           {query && (
             <button
-              onClick={() => setQuery('')}
+              onClick={() => setQuery("")}
               className="text-xs text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/8"
             >
               Clear
@@ -333,8 +316,8 @@ export function CommandPalette({
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs transition-colors ${
                     isSelected
-                      ? 'bg-blue-500/10 dark:bg-blue-400/15 text-[#1D1D1F] dark:text-[#F5F5F7]'
-                      : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-black/3 dark:hover:bg-white/4'
+                      ? "bg-blue-500/10 dark:bg-blue-400/15 text-[#1D1D1F] dark:text-[#F5F5F7]"
+                      : "text-[#6E6E73] dark:text-[#A1A1A6] hover:bg-black/3 dark:hover:bg-white/4"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-2">
@@ -361,7 +344,9 @@ export function CommandPalette({
                     )}
                     <ArrowRight
                       className={`w-3.5 h-3.5 transition-transform ${
-                        isSelected ? 'translate-x-0.5 text-blue-500 opacity-100' : 'opacity-0'
+                        isSelected
+                          ? "translate-x-0.5 text-blue-500 opacity-100"
+                          : "opacity-0"
                       }`}
                     />
                   </div>
@@ -375,11 +360,19 @@ export function CommandPalette({
         <div className="px-4 py-2 bg-black/2 dark:bg-white/2 border-t border-[#D2D2D7]/50 dark:border-white/10 flex items-center justify-between text-[11px] text-[#86868B]">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">↑</kbd>{' '}
-              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">↓</kbd> navigate
+              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">
+                ↑
+              </kbd>{" "}
+              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">
+                ↓
+              </kbd>{" "}
+              navigate
             </span>
             <span>
-              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">↵</kbd> select
+              <kbd className="font-mono bg-black/4 dark:bg-white/8 px-1 py-0.5 rounded">
+                ↵
+              </kbd>{" "}
+              select
             </span>
           </div>
           <span>Spotlight Command</span>

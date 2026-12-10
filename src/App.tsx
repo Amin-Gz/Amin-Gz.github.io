@@ -1,54 +1,57 @@
-import { useState, useEffect } from 'react';
-import { TabId, ThemeMode, ProjectItem } from './types';
-import { Navigation } from './components/Navigation';
-import { BentoGridOverview } from './components/BentoGridOverview';
-import { AboutSection } from './components/AboutSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { ProjectsSection } from './components/ProjectsSection';
-import { VideosSection } from './components/VideosSection';
-import { ResearchSection } from './components/ResearchSection';
-import { StackSection } from './components/StackSection';
-import { CVSection } from './components/CVSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { CommandPalette } from './components/CommandPalette';
-import { ProjectModal } from './components/ProjectModal';
-import { projects } from './data/portfolioData';
+import { useState, useEffect } from "react";
+import { TabId, ThemeMode, ProjectItem } from "./types";
+import { Navigation } from "./components/Navigation";
+import { BentoGridOverview } from "./components/BentoGridOverview";
+import { AboutSection } from "./components/AboutSection";
+import { ExperienceSection } from "./components/ExperienceSection";
+import { ProjectsSection } from "./components/ProjectsSection";
+import { ResearchSection } from "./components/ResearchSection";
+import { StackSection } from "./components/StackSection";
+import { CVSection } from "./components/CVSection";
+import { ContactSection } from "./components/ContactSection";
+import { Footer } from "./components/Footer";
+import { CommandPalette } from "./components/CommandPalette";
+import { ProjectModal } from "./components/ProjectModal";
+import { projects } from "./data/portfolioData";
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('about');
+  const [activeTab, setActiveTab] = useState<TabId>("about");
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('amin-portfolio-theme') as ThemeMode;
-      if (saved === 'light' || saved === 'dark') return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("amin-portfolio-theme") as ThemeMode;
+      if (saved === "light" || saved === "dark") return saved;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     }
-    return 'light';
+    return "light";
   });
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+    null,
+  );
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem('amin-portfolio-theme', theme);
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("amin-portfolio-theme", theme);
   }, [theme]);
 
   // Global Keyboard Shortcut (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setCommandPaletteOpen((prev) => !prev);
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const handleSelectTab = (tab: TabId) => {
     setActiveTab(tab);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSelectProject = (projectId: string) => {
@@ -56,7 +59,7 @@ export default function App() {
     if (proj) {
       setSelectedProject(proj);
     } else {
-      setActiveTab('projects');
+      setActiveTab("projects");
     }
   };
 
@@ -74,7 +77,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 px-4 sm:px-6 max-w-6xl w-full mx-auto pb-16">
         {/* Dynamic Tab Views */}
-        {activeTab === 'about' && (
+        {activeTab === "about" && (
           <div className="animate-in fade-in duration-200 space-y-10 pt-4">
             {/* Bento Grid Showcase */}
             <BentoGridOverview onSelectTab={handleSelectTab} />
@@ -88,42 +91,35 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'experience' && (
+        {activeTab === "experience" && (
           <div className="animate-in fade-in duration-200 pt-6 space-y-12">
             <ExperienceSection />
             <ContactSection />
           </div>
         )}
 
-        {activeTab === 'projects' && (
+        {activeTab === "projects" && (
           <div className="animate-in fade-in duration-200 pt-6 space-y-12">
             <ProjectsSection />
             <ContactSection />
           </div>
         )}
 
-        {activeTab === 'videos' && (
-          <div className="animate-in fade-in duration-200 pt-6 space-y-12">
-            <VideosSection />
-            <ContactSection />
-          </div>
-        )}
-
-        {activeTab === 'research' && (
+        {activeTab === "research" && (
           <div className="animate-in fade-in duration-200 pt-6 space-y-12">
             <ResearchSection />
             <ContactSection />
           </div>
         )}
 
-        {activeTab === 'stack' && (
+        {activeTab === "stack" && (
           <div className="animate-in fade-in duration-200 pt-6 space-y-12">
             <StackSection />
             <ContactSection />
           </div>
         )}
 
-        {activeTab === 'cv' && (
+        {activeTab === "cv" && (
           <div className="animate-in fade-in duration-200 pt-6 space-y-12">
             <CVSection onSelectTab={handleSelectTab} />
             <ContactSection />

@@ -1,6 +1,12 @@
-export type ThemeMode = 'light' | 'dark';
+export type ThemeMode = "light" | "dark";
 
-export type TabId = 'about' | 'experience' | 'projects' | 'videos' | 'research' | 'stack' | 'cv';
+export type TabId =
+  | "about"
+  | "experience"
+  | "projects"
+  | "research"
+  | "stack"
+  | "cv";
 
 export interface ExperienceItem {
   id: string;
@@ -21,7 +27,7 @@ export interface ProjectItem {
   tagline: string;
   description: string;
   longDescription?: string;
-  category: 'Full-Stack' | 'Frontend' | 'Backend' | 'Web Application';
+  category: "Full-Stack" | "Frontend" | "Backend" | "Web Application";
   featured?: boolean;
   technologies: string[];
   liveUrl?: string;
@@ -37,32 +43,12 @@ export interface NotablePerson {
   linkedinUrl: string;
 }
 
-export interface VideoWorkflowChapter {
-  timestamp: string;
-  title: string;
-  description: string;
-}
-
-export interface PrivateProjectVideo {
-  id: string;
-  title: string;
-  company: string;
-  role: string;
-  period: string;
-  ndaDisclaimer: string;
-  category: 'Enterprise SaaS' | 'Internal ERP' | 'FinTech & Trading' | 'Logistics & Dispatch' | 'Educational Systems';
-  tagline: string;
-  overview: string;
-  uxHighlights: string[];
-  technologies: string[];
-  metrics?: string;
-  duration?: string;
-  keyWorkflows: VideoWorkflowChapter[];
-  mockupType: 'trading' | 'dispatch' | 'canvas' | 'erp' | 'analytics';
-  videoPreviewBadge?: string;
-}
-
-export type PublicationTopic = 'All' | 'AI' | 'Optimization' | 'Information Systems' | 'E-Learning';
+export type PublicationTopic =
+  | "All"
+  | "AI"
+  | "Optimization"
+  | "Information Systems"
+  | "E-Learning";
 
 export interface PublicationItem {
   id: string;
@@ -75,14 +61,14 @@ export interface PublicationItem {
   civilicaId: string;
   civilicaUrl: string;
   topics: string[];
-  category: 'AI' | 'Optimization' | 'Information Systems' | 'E-Learning';
+  category: "AI" | "Optimization" | "Information Systems" | "E-Learning";
   abstractSummary: string;
   keyContributions: string[];
 }
 
 export interface TechItem {
   name: string;
-  category: 'Frontend' | 'Mobile' | 'Backend' | 'Data' | 'AI' | 'Tools';
+  category: "Frontend" | "Mobile" | "Backend" | "Data" | "AI" | "Tools";
   description?: string;
   brandColor?: string;
   experienceLevel?: string;
